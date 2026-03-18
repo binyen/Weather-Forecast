@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Weather Explorer</title>
+    <link rel="stylesheet" href="style.css?v=8">
+    <!-- Google Fonts for modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+</head>
+
+<body>
+    <div class="background-overlay" id="bgLayer"></div>
+    <div id="map" class="map-background"></div>
+    <div id="weatherAnimationContainer"></div>
+
+    <!-- Global Elements Outside Container -->
+    <button id="autoLocateBtn" class="global-btn locate-btn" title="Use My Location">
+        <i class="fas fa-location-crosshairs"></i>
+    </button>
+    <div id="globalClock" class="global-clock hidden">
+        <div class="clock-time" id="clockTime">--:--</div>
+        <div class="clock-city" id="clockCity">Select Location</div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>Weather Explorer</h1>
+            <p>Precise real-time conditions anywhere on Earth.</p>
+        </header>
+
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search for a city, country..." autocomplete="off">
+            <button id="searchBtn">
+                <i class="fas fa-search"></i>
+            </button>
+            <!-- Suggestion dropdown for geocoding results -->
+            <ul id="suggestions" class="suggestions-list hidden"></ul>
+        </div>
+
+        <!-- Horizontal list of favorite cities -->
+        <div id="favoritesList" class="favorites-list hidden"></div>
+
+        <!-- Main weather display and image wrapper -->
+        <div class="weather-wrapper">
+            <div id="weatherCard" class="weather-card">
+                <div class="location-info">
+                <div class="location-header">
+                    <h2 id="locationName">New York</h2>
+                    <button id="favoriteBtn" class="favorite-btn" title="Save to Favorites">
+                        <i class="far fa-heart"></i>
+                    </button>
+                </div>
+                <div class="country-info">
+                    <div id="flagContainer" class="flag-container"></div>
+                    <p id="locationCountry">United States</p>
+                </div>
+            </div>
+
+            <div class="weather-main">
+                <div class="temperature">
+                    <span id="tempValue">22</span><span class="unit">°C</span>
+                </div>
+                <div class="weather-icon">
+                    <i id="weatherIcon" class="fas fa-sun"></i>
+                </div>
+            </div>
+
+            <div class="weather-details">
+                <div class="detail-item">
+                    <i class="fas fa-wind"></i>
+                    <div>
+                        <p class="label">Wind Speed</p>
+                        <p class="value" id="windSpeed">15 km/h</p>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <i class="fas fa-droplet"></i>
+                    <div>
+                        <p class="label">Humidity</p>
+                        <p class="value" id="humidity">45%</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7-Day Forecast Container -->
+            <div class="forecast-section">
+                <h3>7-Day Forecast</h3>
+                <div id="forecastContainer" class="forecast-container">
+                    <!-- Forecast items will be dynamically injected here -->
+                </div>
+            </div>
+            
+            <button id="moreDetailsBtn" class="more-details-btn hidden">
+                <i class="fas fa-chevron-down"></i> More Details
+            </button>
+
+            <div id="countryDetails" class="country-details hidden">
+                <div class="details-grid">
+                    <div class="detail-stat">
+                        <i class="fas fa-landmark"></i>
+                        <div class="stat-text">
+                            <span class="label">Capital</span>
+                            <span class="value" id="countryCapital">--</span>
+                        </div>
+                    </div>
+                    <div class="detail-stat">
+                        <i class="fas fa-users"></i>
+                        <div class="stat-text">
+                            <span class="label">Population</span>
+                            <span class="value" id="countryPopulation">--</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="country-overview">
+                    <p id="countryOverview">Loading overview...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Location Image Card -->
+        <div id="imageCard" class="image-card">
+            <img id="locationImage" src="" alt="Location Thumbnail">
+            <div id="imageLoader" class="loader small hidden">
+                <div class="spinner"></div>
+            </div>
+            <p id="imageError" class="image-error hidden">Image not available</p>
+        </div>
+    </div>
+
+        <!-- Loading spinner -->
+        <div id="loader" class="loader hidden">
+            <div class="spinner"></div>
+            <p>Fetching satellite data...</p>
+        </div>
+
+        <!-- Error message display -->
+        <div id="errorMessage" class="error-message hidden">
+            <p>Could not find location. Please try again.</p>
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="app.js?v=8"></script></script>
+</body>
+
+</html>
